@@ -113,11 +113,9 @@ export interface ModelOption {
 }
 
 export const AVAILABLE_MODELS: ModelOption[] = [
+  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash ★', description: 'Основна модель дослідження (найвища графічна точність та клінічний синтез)' },
   { id: 'gemini-flash-latest', label: 'Gemini Flash Latest', description: 'Остання стабільна версія лінійки Flash' },
-  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', description: 'Версія 3.8 Flash' },
-  { id: 'gemini-3.7-flash', label: 'Gemini 3.7 Flash ★', description: 'Флагманська модель 3.7 Flash (рекомендовано)' },
   { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', description: 'Версія 3.6 Flash' },
-  { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash', description: 'Версія 3.5 Flash' },
   { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro', description: 'Модель лінійки Pro 3.1 Preview' },
   { id: 'gemini-3-flash-preview', label: 'Gemini 3.0 Flash Preview', description: 'Прев’ю-версія 3.0 Flash' },
 ];
@@ -125,7 +123,7 @@ export const AVAILABLE_MODELS: ModelOption[] = [
 export const analyzeDrawing = async (
   base64Image: string, 
   childAge: number = 7, 
-  selectedModelId: string = 'gemini-3.7-flash'
+  selectedModelId: string = 'gemini-3.8-flash'
 ): Promise<AnalysisResult> => {
   // УНІВЕРСАЛЬНИЙ БЕЗПЕЧНИЙ МЕТОД ОТРИМАННЯ КЛЮЧА:
   // Працює на 100% як у Vercel / Vite (через import.meta.env.VITE_GOOGLE_API_KEY),

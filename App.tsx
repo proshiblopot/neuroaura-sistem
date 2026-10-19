@@ -63,7 +63,7 @@ const App: React.FC = () => {
   const [status, setStatus] = useState<AnalysisStatus>(AnalysisStatus.IDLE);
   const [selectedImage, setSelectedImage] = useState<ImageFile | null>(null);
   const [childAge, setChildAge] = useState<number>(7);
-  const [selectedModelId, setSelectedModelId] = useState<string>('gemini-3.7-flash');
+  const [selectedModelId, setSelectedModelId] = useState<string>('gemini-3.8-flash');
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isInfoOpen, setIsInfoOpen] = useState(false);
