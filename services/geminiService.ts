@@ -114,7 +114,7 @@ export interface ModelOption {
 
 export const AVAILABLE_MODELS: ModelOption[] = [
   { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash ★', description: 'Основна модель дослідження (найвища графічна точність та клінічний синтез)' },
-  { id: 'gemini-flash-latest', label: 'Gemini Flash Latest', description: 'Остання стабільна версія лінійки Flash' },
+  // { id: 'gemini-flash-latest', label: 'Gemini Flash Latest', description: 'Остання стабільна версія лінійки Flash' },
   { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', description: 'Версія 3.6 Flash' },
   { id: 'gemini-3.1-pro-preview', label: 'Gemini 3.1 Pro', description: 'Модель лінійки Pro 3.1 Preview' },
   { id: 'gemini-3-flash-preview', label: 'Gemini 3.0 Flash Preview', description: 'Прев’ю-версія 3.0 Flash' },
