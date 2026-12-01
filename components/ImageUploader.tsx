@@ -9,22 +9,80 @@ interface ImageUploaderProps {
   disabled: boolean;
 }
 
+const MAX_DIMENSION_PX = 2048;
+const COMPRESS_SIZE_THRESHOLD_BYTES = 1.5 * 1024 * 1024; // 1.5 MB
+const JPEG_QUALITY = 0.92;
+
+function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result as string);
+    reader.onerror = () => reject(new Error('Не вдалося прочитати файл зображення.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function optimizeImageDataUrl(file: File, rawDataUrl: string): Promise<string> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const { naturalWidth: width, naturalHeight: height } = img;
+      const longestSide = Math.max(width, height);
+      const needsResize = longestSide > MAX_DIMENSION_PX;
+      const needsSizeCompress = file.size > COMPRESS_SIZE_THRESHOLD_BYTES;
+
+      if (!needsResize && !needsSizeCompress) {
+        resolve(rawDataUrl);
+        return;
+      }
+
+      const scale = needsResize ? MAX_DIMENSION_PX / longestSide : 1;
+      const targetWidth = Math.max(1, Math.round(width * scale));
+      const targetHeight = Math.max(1, Math.round(height * scale));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        resolve(rawDataUrl);
+        return;
+      }
+
+      // White background prevents transparent PNG areas from turning black in JPEG
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, targetWidth, targetHeight);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+      const compressed = canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+      // Only use compressed output if it is actually smaller than raw data URL
+      resolve(compressed.length < rawDataUrl.length ? compressed : rawDataUrl);
+    };
+    img.onerror = () => resolve(rawDataUrl);
+    img.src = rawDataUrl;
+  });
+}
+
 export const ImageUploader: React.FC<ImageUploaderProps> = ({ image, onImageSelected, disabled }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  const processFile = useCallback((file: File) => {
+  const processFile = useCallback(async (file: File) => {
     if (!file.type.startsWith('image/')) return;
-    
-    const reader = new FileReader();
-    reader.onloadend = () => {
+
+    try {
+      const rawDataUrl = await readFileAsDataUrl(file);
+      const optimizedBase64 = await optimizeImageDataUrl(file, rawDataUrl);
       onImageSelected({
         file,
         previewUrl: URL.createObjectURL(file),
-        base64: reader.result as string,
+        base64: optimizedBase64,
       });
-    };
-    reader.readAsDataURL(file);
+    } catch {
+      // Fallback ignored if unreadable
+    }
   }, [onImageSelected]);
 
   const handleFileChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
@@ -132,7 +190,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({ image, onImageSele
         JPG, PNG до 10MB
       </p>
       <p className="text-sm text-[#4B0082]/70 font-medium mt-1">
-        Для діагностики дітей 6-10 років
+        Методики «Будинок, дерево, людина» (HTP) та «Неіснуюча тварина» (NEA) • Молодший шкільний вік
       </p>
     </div>
   );

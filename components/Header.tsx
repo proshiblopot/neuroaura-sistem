@@ -3,7 +3,7 @@ import React from 'react';
 export const Header: React.FC = () => {
   return (
     <header className="pt-8 pb-4">
-      <div className="max-w-3xl mx-auto px-4 flex items-center gap-6">
+      <div className="max-w-4xl mx-auto px-4 flex items-center gap-6">
         <div className="flex-shrink-0 select-none transform hover:scale-110 hover:rotate-3 transition-transform duration-300 cursor-pointer group">
            {/* Symbolic Non-Existent Animal Logo */}
            <svg width="90" height="90" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -58,16 +58,16 @@ export const Header: React.FC = () => {
            </svg>
         </div>
         <div className="flex flex-col">
-          <h1 className="text-6xl font-bold tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-r from-[#4B0082] to-[#00CED1]">
+          <h1 className="text-5xl sm:text-6xl font-bold tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-r from-[#4B0082] to-[#00CED1]">
             NeuroAura
           </h1>
-          <p className="text-slate-500 text-lg font-bold leading-tight">
-            Система нейромережевого аналізу когнітивного розвитку дітей молодшого шкільного віку (6-10 років)
+          <p className="text-slate-500 text-base sm:text-lg font-bold leading-tight">
+            Система формалізованого кодування та допоміжного психологічного аналізу малюнків дітей молодшого шкільного віку (HTP / NEA)
           </p>
         </div>
       </div>
       {/* Divider line */}
-      <div className="max-w-3xl mx-auto px-4 mt-6">
+      <div className="max-w-4xl mx-auto px-4 mt-6">
         <hr className="border-t border-slate-200" />
       </div>
     </header>
