@@ -6,7 +6,7 @@ import {
   ApiError,
   runStep1Coding,
   runStep2Interpretation,
-} from "./server/analyzeService.ts";
+} from "./server/analyzeService.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

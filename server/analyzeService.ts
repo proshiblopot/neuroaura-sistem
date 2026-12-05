@@ -16,7 +16,7 @@ import type {
   Step1ValidatedPayload,
   ThematicInterpretationItem,
   ThematicStatusType,
-} from "../types.ts";
+} from "../types.js";
 import {
   DSS_STANDARD_NOTE,
   HTP_CRITERIA_CATALOG,
@@ -29,8 +29,8 @@ import {
   NEA_THEMATIC_GROUP_CRITERIA,
   NEA_THEMATIC_GROUPS,
   type HtpObjectScope,
-} from "../services/matrixCatalog.ts";
-import { AVAILABLE_MODELS, type ModelOption } from "../services/models.ts";
+} from "../services/matrixCatalog.js";
+import { AVAILABLE_MODELS, type ModelOption } from "../services/models.js";
 
 export type { Step1ResponsePayload, Step1ValidatedPayload };
 
