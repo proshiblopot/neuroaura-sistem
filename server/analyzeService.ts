@@ -248,7 +248,7 @@ function getServerApiKeys(): string[] {
   if (candidates.length === 0) {
     throw new ApiError(
       500,
-      "API-ключ не налаштовано на сервері. Перевірте GEMINI_API_KEY у панелі Settings > Secrets."
+      "Серверний API-ключ не налаштовано. Додайте змінну GEMINI_API_KEY (без префікса VITE_) у налаштуваннях сервера."
     );
   }
   return candidates;
@@ -534,11 +534,12 @@ export function mapGeminiError(error: unknown, modelLabel: string): ApiError {
     status === 403 ||
     upper.includes("PERMISSION_DENIED") ||
     upper.includes("API_KEY_INVALID") ||
-    upper.includes("API KEY NOT VALID")
+    upper.includes("API KEY NOT VALID") ||
+    upper.includes("LEAKED")
   ) {
     return new ApiError(
       400,
-      "API-ключ GEMINI_API_KEY недійсний або має обмеження доступу (API_KEY_INVALID). Перевірте або оберіть дійсний ключ у панелі Settings > Secrets."
+      "Серверний ключ GEMINI_API_KEY недійсний, відкликаний або має обмеження доступу. Створіть новий ключ у проєкті та оновіть змінну GEMINI_API_KEY у налаштуваннях сервера."
     );
   }
 
